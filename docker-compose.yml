@@ -3,7 +3,14 @@ version: '3.8'
 services:
   yukina:
     container_name: my-local-page
-    build: .
+    build:
+      context: .
+      # Values come from .env next to this file (see .env.example)
+      args:
+        LAN_SERVER_HOST: ${LAN_SERVER_HOST}
+        LAN_DNS_HOST: ${LAN_DNS_HOST}
+        LAN_GAME_HOST: ${LAN_GAME_HOST}
+        LAN_ROUTER_HOST: ${LAN_ROUTER_HOST}
     ports:
       - "8000:4321"
     restart: unless-stopped

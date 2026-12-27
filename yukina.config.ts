@@ -6,9 +6,10 @@ const YukinaConfig: Configuration = {
   subTitle: "Access and Link to the Local Repository",
   brandTitle: "Local Repository",
 
-  description: "Demo Site",
+  description: "Self-hosted homelab start page linking the services of my private network.",
 
-  site: "https://yukina-blog.vercel.app",
+  // Only used for canonical/sitemap URLs; the page is served on the private network
+  site: process.env.SITE_URL ?? "http://localhost:4321",
 
   locale: "en", // set for website language and date format
 

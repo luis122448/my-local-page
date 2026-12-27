@@ -6,7 +6,7 @@ tags: [Navidrome, Music, Streaming, Local Server, Audio]
 category: Media
 licenseName: "OpenSource"
 author: luis122448
-sourceLink: "http://192.168.100.161:8003"
+sourceLink: "http://${LAN_SERVER_HOST}:8003"
 draft: false
 imageLink: "/navidrome.webp"
 ---

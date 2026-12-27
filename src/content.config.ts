@@ -1,5 +1,6 @@
 import { glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
+import { resolveLanUrl } from "./utils/lan";
 
 const posts = defineCollection({
   loader: glob({
@@ -15,7 +16,7 @@ const posts = defineCollection({
     tags: z.array(z.string()).optional(),
     category: z.string().optional(),
     author: z.string().optional(),
-    sourceLink: z.string().optional(),
+    sourceLink: z.string().optional().transform(resolveLanUrl),
     licenseName: z.string().optional(),
     licenseUrl: z.string().optional(),
   }),

@@ -90,13 +90,26 @@ pnpm preview
 ### Run with Docker Compose
 
 ```bash
+cp .env.example .env   # set your private network hosts
 docker compose up -d --build
 # Open http://<host>:8000
 ```
 
 ## Configuration
 
-There are no environment variables. Everything is configured through files:
+Private network addresses are not committed: service links use placeholders such as
+`http://${LAN_SERVER_HOST}:8002`, resolved at build time from the environment or a local
+`.env` file (git-ignored; copy `.env.example`). With Docker Compose they are passed as build args.
+
+| Variable | Used by |
+| --- | --- |
+| `LAN_SERVER_HOST` | Home server services (NAS, Plex, Navidrome, qBittorrent) |
+| `LAN_DNS_HOST` | Pi-hole |
+| `LAN_GAME_HOST` | Minecraft server |
+| `LAN_ROUTER_HOST` | Router admin page |
+| `SITE_URL` | Optional base URL for canonical/sitemap links (default `http://localhost:4321`) |
+
+The rest is configured through files:
 
 | File / folder | Purpose |
 | --- | --- |
@@ -117,7 +130,7 @@ Front matter fields for a service file (`src/contents/posts/<service>.md`):
 | `imageLink` | no | Cover image path under `public/` |
 | `tags` | no | List of tags |
 | `category` | no | Category name |
-| `sourceLink` | no | URL of the service web UI |
+| `sourceLink` | no | URL of the service web UI (may use `${LAN_*}` placeholders) |
 | `author`, `licenseName`, `licenseUrl` | no | Metadata shown on the card |
 | `draft` | no | `true` hides the entry |
 

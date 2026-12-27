@@ -6,7 +6,7 @@ tags: [Pi-hole, Ad Blocking, Network, Privacy, DNS]
 category: Network
 licenseName: "OpenSource"
 author: luis122448
-sourceLink: "http://192.168.100.141/admin/"
+sourceLink: "http://${LAN_DNS_HOST}/admin/"
 draft: false
 imageLink: "/pihole.webp"
 ---

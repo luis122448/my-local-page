@@ -6,7 +6,7 @@ tags: [Network Storage, NAS, Local Server, Files]
 category: Storage
 licenseName: "OpenSource"
 author: luis122448
-sourceLink: "http://192.168.100.161:8002"
+sourceLink: "http://${LAN_SERVER_HOST}:8002"
 draft: false
 imageLink: "/nas.webp"
 ---

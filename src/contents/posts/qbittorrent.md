@@ -6,7 +6,7 @@ tags: [qBittorrent, Torrent, P2P, File Sharing, Local Server]
 category: Network
 licenseName: "OpenSource"
 author: luis122448
-sourceLink: "http://192.168.100.161:8001"
+sourceLink: "http://${LAN_SERVER_HOST}:8001"
 draft: false
 imageLink: "/qbittorrent.webp"
 ---
